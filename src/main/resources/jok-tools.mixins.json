@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "net.jok.oesf.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["ContainerScreenMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
