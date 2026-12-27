@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jok-tools",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "name": "Jok Tools",
   "description": "Stronghold, seed, bedrock and UI export tools for Meteor.",
   "authors": [

@@ -1,7 +1,8 @@
 # Jok Tools
 
-Meteor Client addon for Minecraft 26.2. Get the jar from Releases and put it into `mods/`.
+Full Meteor Client addon for Minecraft 26.2. Get the jar from Releases and put it into `mods/`.
 
-Modules: `one-eye-stronghold`, `seed-finder`, `ui-export`.
+Modules: `one-eye-stronghold`, `seed-finder`, `ui-export`, `bedrock-export`, `local-crack`.
 
-Seed cracking (addon and tool) is on the [crack-seed](../../tree/crack-seed) branch.
+The [crack-seed](../../tree/crack-seed) branch builds a crack-only addon and the cracker tool.
+Install either `jok-tools` or `jok-crack`, not both.
