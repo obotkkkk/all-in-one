@@ -7,6 +7,8 @@ on:
 jobs:
   addon:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -14,34 +16,7 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with: { name: addon, path: 'build/libs/*.jar' }
-  cracker:
-    strategy:
-      matrix:
-        include:
-          - { os: ubuntu-22.04, file: nbc, name: nbc-linux }
-          - { os: windows-latest, file: nbc.exe, name: nbc-windows.exe }
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo build --release
-        working-directory: cracker
-      - run: cp cracker/target/release/${{ matrix.file }} ${{ matrix.name }}
-        shell: bash
-      - uses: actions/upload-artifact@v4
-        with: { name: '${{ matrix.name }}', path: '${{ matrix.name }}' }
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [addon, cracker]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: dist, merge-multiple: true }
-      - run: |
-          rm -f dist/*-sources.jar
-          zip -j dist/bot.zip bot/bot.js bot/package.json
-          gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "$GITHUB_REF_NAME" build/libs/*.jar --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

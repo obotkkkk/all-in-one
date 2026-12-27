@@ -20,7 +20,7 @@ public class BedrockExport extends Module {
 
     private final Setting<String> colabUrl = sg.add(new StringSetting.Builder()
         .name("colab-url").description("Cracking notebook link.")
-        .defaultValue("https://colab.research.google.com/github/obotkkkk/all-in-one/blob/main/colab/crack.ipynb")
+        .defaultValue("https://colab.research.google.com/github/obotkkkk/all-in-one/blob/crack-seed/colab/crack.ipynb")
         .build());
 
     public BedrockExport() {

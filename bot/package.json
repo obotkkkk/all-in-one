@@ -1,6 +1,0 @@
-{
-  "name": "oesf-bot",
-  "private": true,
-  "dependencies": { "mineflayer": "4.39.1", "vec3": "^0.1.10" },
-  "engines": { "node": ">=22" }
-}
