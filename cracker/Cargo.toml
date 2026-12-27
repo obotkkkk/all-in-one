@@ -1,0 +1,14 @@
+[package]
+name = "nbc"
+version = "1.3.0"
+edition = "2021"
+license = "LGPL-3.0-only"
+
+[dependencies]
+bedrock_cracker = { git = "https://github.com/19MisterX98/Nether_Bedrock_Cracker", rev = "74da51b969ece1aa126ae9f7c62faf9541f43f11" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[workspace]
