@@ -1,7 +1,7 @@
 plugins { id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT" }
 
 base { archivesName = "jok-tools" }
-version = "1.3.0+26.2"
+version = "1.4.0+26.2"
 
 repositories {
     maven { url = uri("https://maven.meteordev.org/releases") }
